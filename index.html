@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Sofía ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#0f0f0f;
+color:#ff7eb6;
+font-family:'Segoe UI',sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+overflow:hidden;
+}
+
+.container{
+width:90%;
+max-width:800px;
+text-align:center;
+padding:30px;
+}
+
+h1{
+margin-bottom:25px;
+font-size:2rem;
+}
+
+.bar{
+width:100%;
+height:25px;
+border-radius:30px;
+background:#2c2c2c;
+overflow:hidden;
+margin:25px 0;
+}
+
+.fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ff7eb6,#ffb3d9);
+transition:none;
+}
+
+#result{
+font-size:1.2rem;
+line-height:1.8;
+}
+
+.hidden{
+display:none;
+}
+
+.card{
+background:#1a1a1a;
+padding:35px;
+border-radius:25px;
+box-shadow:0 0 20px rgba(255,126,182,.25);
+color:white;
+max-height:90vh;
+overflow:auto;
+}
+
+.card h1{
+color:#ff7eb6;
+}
+
+.card p{
+margin:15px 0;
+line-height:1.8;
+}
+
+.card ul{
+text-align:left;
+margin-top:20px;
+margin-left:25px;
+}
+
+.card li{
+margin:10px 0;
+}
+
+button{
+margin-top:30px;
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:#ff7eb6;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.big{
+font-size:2rem;
+margin-top:25px;
+color:#ff7eb6;
+}
+
+.heart{
+font-size:60px;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="loading">
+
+<h1 id="title">
+Iniciando búsqueda...
+</h1>
+
+<div class="bar">
+<div class="fill" id="fill"></div>
+</div>
+
+<div id="result">
+Preparando análisis...
+</div>
+
+</div>
+
+<div class="container hidden" id="invite">
+
+<div class="card" id="invitacion">
+
+<h1>Invitación Especial ❤️</h1>
+
+<p>
+Porque hay logros que merecen ser celebrados de una manera especial.
+</p>
+
+<p>
+Celebrar a una mujer increíble que, con esfuerzo, dedicación, valentía y muchísimo trabajo, logró superar uno de los momentos más importantes de su carrera universitaria.
+</p>
+
+<p>
+<b>Invitada de honor:</b><br>
+Sofía ❤️
+</p>
+
+<h2>Razones por las que estoy orgulloso de ti</h2>
+
+<ul>
+<li>Porque nunca te rindes.</li>
+<li>Porque luchas por tus sueños.</li>
+<li>Porque eres increíblemente inteligente.</li>
+<li>Porque tienes un corazón hermoso.</li>
+<li>Porque eres tú.</li>
+</ul>
+
+<button onclick="aceptar()">
+Aceptar Invitación ❤️
+</button>
+
+</div>
+
+<div class="card hidden" id="aceptada">
+
+<h1>Gracias por aceptar esta invitación ❤️</h1>
+
+<p>
+Te estaré esperando con muchísima ilusión.
+</p>
+
+<p>
+Mañana no será un día para hablar de preocupaciones, tareas o estrés.
+</p>
+
+<p>
+Será un día para celebrar a una mujer inteligente, fuerte, dedicada y maravillosa.
+</p>
+
+<div class="big">
+La estrella de esta celebración eres tú
+</div>
+
+<div class="heart">❤️</div>
+
+<p>
+Te espero con ansias, mi princesa.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const pasos = [
+
+{
+titulo:"Buscando a la persona más inteligente...",
+texto:"Analizando..."
+},
+
+{
+titulo:"✓ Persona encontrada",
+texto:"Sofía ❤️"
+},
+
+{
+titulo:"Buscando a la colochita más inteligente...",
+texto:"Analizando..."
+},
+
+{
+titulo:"✓ Objetivo encontrado",
+texto:"Sofía ❤️"
+},
+
+{
+titulo:"Buscando a la mujer más perfecta del mundo...",
+texto:"Analizando..."
+},
+
+{
+titulo:"✓ Resultado encontrado",
+texto:"Sofía ❤️"
+},
+
+{
+titulo:"Buscando a la mejor novia y más hermosa...",
+texto:"Analizando..."
+},
+
+{
+titulo:"✓ Resultado confirmado",
+texto:"Sofía ❤️"
+},
+
+{
+titulo:"Buscando a la persona indicada para esta cita...",
+texto:"Analizando compatibilidad..."
+},
+
+{
+titulo:"Compatibilidad encontrada",
+texto:"Sofía ❤️ Anthony<br><br>100%"
+}
+
+];
+
+let paso=0;
+
+function siguiente(){
+
+if(paso>=pasos.length){
+
+document.getElementById("loading").classList.add("hidden");
+document.getElementById("invite").classList.remove("hidden");
+document.body.style.overflow="auto";
+return;
+}
+
+const fill=document.getElementById("fill");
+
+fill.style.transition="none";
+fill.style.width="0%";
+
+setTimeout(()=>{
+fill.style.transition="3s";
+fill.style.width="100%";
+},50);
+
+document.getElementById("title").innerHTML=pasos[paso].titulo;
+document.getElementById("result").innerHTML=pasos[paso].texto;
+
+paso++;
+
+setTimeout(siguiente,3500);
+
+}
+
+function aceptar(){
+
+document.getElementById("invitacion").classList.add("hidden");
+document.getElementById("aceptada").classList.remove("hidden");
+
+}
+
+siguiente();
+
+</script>
+
+</body>
+</html>
